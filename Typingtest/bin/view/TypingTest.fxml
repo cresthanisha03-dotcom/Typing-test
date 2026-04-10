@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+
+<VBox prefHeight="720.0" prefWidth="1100.0" spacing="16.0" styleClass="screen-root"
+      xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.TypingTestController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label styleClass="title-label" text="Typing Test" />
+        <Label styleClass="badge-label" text="User:" />
+        <Label fx:id="userLabel" styleClass="value-label" text="-" />
+        <Button onAction="#goBack" text="Back" />
+    </HBox>
+
+    <HBox spacing="14.0" styleClass="card">
+        <ComboBox fx:id="modeComboBox" prefWidth="180.0" />
+        <Spinner fx:id="timeSpinner" prefWidth="140.0" />
+        <Spinner fx:id="wordSpinner" prefWidth="140.0" />
+        <Button fx:id="startTestButton" onAction="#handleStartTest" styleClass="primary-button" text="Start Test" />
+        <Button fx:id="endTestButton" disable="true" onAction="#handleEndTest" text="End Test" />
+    </HBox>
+
+    <Label fx:id="modeHintLabel" styleClass="subtitle-label" text="Choose a mode and start the test." />
+
+    <GridPane hgap="14.0" styleClass="card" vgap="14.0">
+        <padding>
+            <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+        </padding>
+        <Label styleClass="badge-label" text="Timer" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label fx:id="timerValueLabel" styleClass="value-label" text="00:00" GridPane.columnIndex="1"
+               GridPane.rowIndex="0" />
+        <Label styleClass="badge-label" text="WPM" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <Label fx:id="wpmValueLabel" styleClass="value-label" text="0.00" GridPane.columnIndex="3"
+               GridPane.rowIndex="0" />
+        <Label styleClass="badge-label" text="Accuracy" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+        <Label fx:id="accuracyValueLabel" styleClass="value-label" text="100.00%" GridPane.columnIndex="5"
+               GridPane.rowIndex="0" />
+        <Label styleClass="badge-label" text="Progress" GridPane.columnIndex="6" GridPane.rowIndex="0" />
+        <Label fx:id="progressValueLabel" styleClass="value-label" text="0 words" GridPane.columnIndex="7"
+               GridPane.rowIndex="0" />
+        <Label fx:id="statusLabel" styleClass="subtitle-label" text="Ready to start" GridPane.columnIndex="0"
+               GridPane.columnSpan="8" GridPane.rowIndex="1" />
+    </GridPane>
+
+    <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Prompt" />
+            <ScrollPane fx:id="promptScrollPane" fitToWidth="true" pannable="true" styleClass="prompt-scroll"
+                        VBox.vgrow="ALWAYS">
+                <content>
+                    <TextFlow fx:id="promptFlow" styleClass="prompt-flow" />
+                </content>
+            </ScrollPane>
+        </VBox>
+        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Typing Area" />
+            <TextArea fx:id="inputArea" wrapText="true" VBox.vgrow="ALWAYS" />
+        </VBox>
+    </HBox>
+</VBox>

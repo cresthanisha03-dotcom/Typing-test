@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run Typing Test",
+            "request": "launch",
+            "mainClass": "Main",
+            "cwd": "${workspaceFolder}/Typingtest",
+            "vmArgs": "--enable-native-access=javafx.graphics --module-path \"C:/javafx-sdk-25.0.2/lib\" --add-modules javafx.controls,javafx.fxml"
+        }
+    ]
+}

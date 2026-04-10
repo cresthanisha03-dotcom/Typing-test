@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="720.0" prefWidth="1100.0" spacing="16.0" styleClass="screen-root"
+      xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.ResultsHistoryController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label styleClass="title-label" text="Results History" />
+        <Label styleClass="badge-label" text="User:" />
+        <Label fx:id="userLabel" styleClass="value-label" text="-" />
+        <Button onAction="#handleRefresh" text="Refresh" />
+        <Button onAction="#handleDeleteResult" text="Delete Result" />
+        <Button onAction="#handleDeleteTrainingSession" text="Delete Training" />
+        <Button onAction="#goBack" text="Back" />
+    </HBox>
+
+    <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="10.0" styleClass="card" prefWidth="500.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Saved Attempts" />
+            <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" prefWidth="90.0" text="ID" />
+                    <TableColumn fx:id="dateColumn" prefWidth="220.0" text="Date" />
+                    <TableColumn fx:id="wpmColumn" prefWidth="140.0" text="WPM" />
+                    <TableColumn fx:id="accuracyColumn" prefWidth="140.0" text="Accuracy %" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="10.0" styleClass="card" prefWidth="500.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Training Sessions" />
+            <TableView fx:id="trainingTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="trainingIdColumn" prefWidth="60.0" text="ID" />
+                    <TableColumn fx:id="trainingUserColumn" prefWidth="100.0" text="User" />
+                    <TableColumn fx:id="trainingDifficultyColumn" prefWidth="100.0" text="Difficulty" />
+                    <TableColumn fx:id="trainingResultColumn" prefWidth="220.0" text="Result" />
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12.0" styleClass="card" prefWidth="1100.0" HBox.hgrow="ALWAYS">
+        <Label styleClass="section-title" text="Performance Analytics" />
+        <LineChart fx:id="analyticsChart" animated="false" createSymbols="true" legendVisible="true"
+                   prefHeight="300.0" VBox.vgrow="ALWAYS">
+            <xAxis>
+                <CategoryAxis label="Recent Attempts" />
+            </xAxis>
+            <yAxis>
+                <NumberAxis label="WPM / Accuracy (%)" />
+            </yAxis>
+        </LineChart>
+        <HBox spacing="18" alignment="CENTER" style="-fx-padding: 8 0 10 0;">
+            <VBox alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 10; -fx-padding: 8 14; -fx-border-color: rgba(255,255,255,0.2); -fx-border-radius: 10;">
+                <Label styleClass="subtitle-label" text="WPM" />
+                <Label fx:id="wpmMetricValueLabel" style="-fx-text-fill: #1d4ed8; -fx-font-size: 18px; -fx-font-weight: 800;" text="0" />
+            </VBox>
+            <VBox alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 10; -fx-padding: 8 14; -fx-border-color: rgba(255,255,255,0.2); -fx-border-radius: 10;">
+                <Label styleClass="subtitle-label" text="Accuracy" />
+                <Label fx:id="accuracyMetricValueLabel" style="-fx-text-fill: #f59e0b; -fx-font-size: 18px; -fx-font-weight: 800;" text="0%" />
+            </VBox>
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 8 0 0 10;">
+            <Label styleClass="subtitle-label" text="Legend:" />
+            <Label text="● Words Per Minute (WPM)" style="-fx-text-fill: #1d4ed8; -fx-font-weight: 700;" />
+            <Label text="● Accuracy (%)" style="-fx-text-fill: #f59e0b; -fx-font-weight: 700;" />
+            <Label styleClass="subtitle-label" text="(WPM = words per minute; Accuracy = percentage of correct characters)" />
+        </HBox>
+    </VBox>
+</VBox>

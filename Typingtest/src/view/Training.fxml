@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.TextFlow?>
+
+<VBox prefHeight="720.0" prefWidth="1100.0" spacing="16.0" styleClass="screen-root"
+      xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.TrainingController">
+    <padding>
+        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <Label styleClass="title-label" text="Training Modes" />
+        <Label styleClass="badge-label" text="User:" />
+        <Label fx:id="userLabel" styleClass="value-label" text="-" />
+        <ComboBox fx:id="difficultyComboBox" prefWidth="180.0" />
+        <Button fx:id="startTrainingButton" onAction="#handleStartTraining" styleClass="primary-button" text="Start Selected Mode" />
+        <Button fx:id="endSessionButton" disable="true" onAction="#handleEndTraining" text="End Session" />
+        <Button onAction="#goBack" text="Back" />
+    </HBox>
+
+    <Label styleClass="subtitle-label"
+           text="Choose one of the four training modes: Beginner, Intermediate, Advanced, or Expert." />
+
+    <GridPane hgap="14.0" styleClass="card" vgap="14.0">
+        <padding>
+            <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+        </padding>
+        <Label styleClass="badge-label" text="Timer" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <Label fx:id="timerValueLabel" styleClass="value-label" text="00:00" GridPane.columnIndex="1"
+               GridPane.rowIndex="0" />
+        <Label styleClass="badge-label" text="WPM" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <Label fx:id="wpmValueLabel" styleClass="value-label" text="0.00" GridPane.columnIndex="3"
+               GridPane.rowIndex="0" />
+        <Label styleClass="badge-label" text="Accuracy" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+        <Label fx:id="accuracyValueLabel" styleClass="value-label" text="100.00%" GridPane.columnIndex="5"
+               GridPane.rowIndex="0" />
+        <Label fx:id="statusLabel" styleClass="subtitle-label"
+               text="Select Beginner, Intermediate, Advanced, or Expert to begin training."
+               GridPane.columnIndex="0" GridPane.columnSpan="6" GridPane.rowIndex="1" />
+    </GridPane>
+
+    <HBox spacing="18.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Training Prompt" />
+            <ScrollPane fx:id="promptScrollPane" fitToWidth="true" pannable="true" styleClass="prompt-scroll"
+                        VBox.vgrow="ALWAYS">
+                <content>
+                    <TextFlow fx:id="promptFlow" styleClass="prompt-flow" />
+                </content>
+            </ScrollPane>
+        </VBox>
+        <VBox spacing="10.0" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="Your Input" />
+            <TextArea fx:id="inputArea" wrapText="true" VBox.vgrow="ALWAYS" />
+        </VBox>
+    </HBox>
+</VBox>
